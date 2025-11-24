@@ -1,4 +1,4 @@
-import { v4 as uuid } from 'uuid';
+import { nanoid } from 'nanoid';
 
 import BaseRepository from '../../common/baseRepository';
 import { injectable } from '../../common/types';
@@ -53,7 +53,7 @@ export class TodosRepository extends BaseRepository {
     }
   ) {
     return this.dbAccess('todos')
-      .insert([{ id: uuid(), user_id: userId, ...todo }])
+      .insert([{ id: nanoid(), user_id: userId, ...todo }])
       .returning('*');
   }
 

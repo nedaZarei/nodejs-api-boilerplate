@@ -1,5 +1,5 @@
 import { inject, injectable, toCamelCase, z } from '../../common/types';
-import shortid from 'shortid';
+import { nanoid } from 'nanoid';
 import Operation from '../../common/operation';
 import useTransaction from '../../common/useTransaction';
 import useRateLimiter from '../../common/useRateLimiter';
@@ -41,7 +41,7 @@ export class RegisterAnonymousUser extends Operation {
     logger.info('RegisterAnonymousUser validatedUserData=', validatedUserData);
 
     let user;
-    const generated = shortid.generate();
+    const generated = nanoid();
     const password = hashPassword(generated);
     const userName = `user_${generated}`;
     const refreshToken = generateRefreshToken();

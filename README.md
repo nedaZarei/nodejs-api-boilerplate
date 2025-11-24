@@ -4,14 +4,29 @@
   <img height="300" src="./llm-codegen/LLMCodegenLogo.png?raw=true" alt="LLM-Powered Node.js CRUD API template"></a>
 </p>
 
-![node](https://img.shields.io/badge/node-v14.21.3--v20.15.1-brightgreen) ![npm](https://img.shields.io/badge/npm-v6.14.18-blue) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/firstcontributions/first-contributions#first-contributions)
+![node](https://img.shields.io/badge/node->=22.0.0-brightgreen) ![npm](https://img.shields.io/badge/npm-v6.14.18-blue) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/firstcontributions/first-contributions#first-contributions)
 
 ## Description
 An LLM-powered code generation tool that relies on the built-in [Node.js API Typescript Template Project](#nodejs-api-typescript-template-project) to easily generate clean, well-structured CRUD module code from text description.
 
 
 ### Prerequisites
-Before you start, make sure Node.js and npm are installed and obtain a valid LLM provider API key. You may choose from providers like OpenAI, Claude, DeepSeek, or OpenRouter/Llama ([free to use](https://openrouter.ai/nousresearch/deephermes-3-llama-3-8b-preview:free/api)). It can be passed as an environment variable (e.g. `OPENAI_API_KEY`/`OPEN_ROUTER_API_KEY`) or added to your `.env` file. The [`.env.sample`](./llm-codegen/.env.sample) file lists all supported environment variables.
+
+#### Node.js Requirements
+This project requires **Node.js 22 LTS (>=22.0.0)**. This is a configuration-only update with no breaking changes expected at the application level.
+
+**Using nvm (recommended):**
+If you use [nvm](https://github.com/nvm-sh/nvm) for Node.js version management, this project includes an `.nvmrc` file in the root directory. Simply run:
+```bash
+nvm use
+```
+This will automatically switch to Node.js 22 as specified in the `.nvmrc` file.
+
+**Without nvm:**
+Ensure you have Node.js 22 or higher installed. You can download it from [nodejs.org](https://nodejs.org/) or use your preferred package manager.
+
+#### LLM Provider API Key
+Before you start, obtain a valid LLM provider API key. You may choose from providers like OpenAI, Claude, DeepSeek, or OpenRouter/Llama ([free to use](https://openrouter.ai/nousresearch/deephermes-3-llama-3-8b-preview:free/api)). It can be passed as an environment variable (e.g. `OPENAI_API_KEY`/`OPEN_ROUTER_API_KEY`) or added to your `.env` file. The [`.env.sample`](./llm-codegen/.env.sample) file lists all supported environment variables.
 
 ### How it works?
 It orchestrates 3 LLM micro-agents (`Developer`, `Troubleshooter` and `TestsFixer`) to generate code, fix compilation errors, and ensure passing E2E tests. The process includes module code generation, DB migration creation, seeding data, and running tests to validate output. By cycling through these steps, it guarantees consistent and production-ready CRUD code aligned with vertical slicing architecture. It uses `OpenAI/Anthropic/DeepSeek/Llama` LLM API to perform code-generation
