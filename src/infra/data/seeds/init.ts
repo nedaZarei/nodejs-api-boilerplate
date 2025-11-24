@@ -1,5 +1,4 @@
 import { Knex } from '../../../common/types';
-import { v4 as uuid } from 'uuid';
 import { nanoid } from 'nanoid';
 import { hashPassword } from '../../../modules/users/authUtils';
 import appConfig from '../../../config/app';
@@ -22,12 +21,12 @@ export async function seed(knex: Knex): Promise<any> {
   await knex('users').del();
 
   // make constant admin id
-  const adminId = uuid();
+  const adminId = nanoid();
   const refreshToken = '50ecc6dcbd1a';
 
   const [u1, u2, u3] = Array(3)
     .fill(null)
-    .map(() => uuid());
+    .map(() => nanoid());
 
   // inserts seed entries
   await knex('users').insert([
@@ -47,14 +46,14 @@ export async function seed(knex: Knex): Promise<any> {
   const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
   await knex('user_refresh_tokens').insert([
     {
-      id: uuid(),
+      id: nanoid(),
       user_id: adminId,
       client_id: appConfig.defaultClientId,
       expires,
       refresh_token: refreshToken,
     },
     ...[u1, u2, u3].map((uId) => ({
-      id: uuid(),
+      id: nanoid(),
       user_id: uId,
       client_id: appConfig.defaultClientId,
       expires,
@@ -63,17 +62,17 @@ export async function seed(knex: Knex): Promise<any> {
   ]);
 
   await knex('todos').insert([
-    { id: uuid(), content: 'Do exercises', user_id: adminId },
-    { id: uuid(), content: 'Check email', user_id: adminId },
+    { id: nanoid(), content: 'Do exercises', user_id: adminId },
+    { id: nanoid(), content: 'Check email', user_id: adminId },
     {
-      id: uuid(),
+      id: nanoid(),
       content: 'Call to bank',
       user_id: adminId,
       expires_at: (new Date(2025, 1, 1, 12, 30, 0)),
       expired: false,
     },
-    { id: uuid(), content: 'Order pizza', user_id: adminId },
-    { id: uuid(), content: 'Pay bills', user_id: adminId },
+    { id: nanoid(), content: 'Order pizza', user_id: adminId },
+    { id: nanoid(), content: 'Pay bills', user_id: adminId },
   ]);
 
 }

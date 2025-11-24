@@ -33,6 +33,9 @@
   ],
   "author": "v.yancharuk@gmail.com",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "devDependencies": {
     "@types/aws-sdk": "^2.7.0",
     "@types/cors": "^2.8.17",
@@ -44,9 +47,7 @@
     "@types/knex": "^0.16.1",
     "@types/node": "^20.14.5",
     "@types/reflect-metadata": "^0.1.0",
-    "@types/shortid": "0.0.32",
     "@types/supertest": "^6.0.2",
-    "@types/uuid": "^9.0.8",
     "@types/winston": "^2.4.4",
     "http-server": "^14.1.1",
     "install": "^0.13.0",
@@ -83,10 +84,8 @@
     "rate-limiter-flexible": "^5.0.3",
     "redis": "^4.6.14",
     "request-ip": "^3.3.0",
-    "shortid": "^2.2.15",
     "sqlite3": "^5.1.7",
     "to-readable-stream": "^4.0.0",
-    "uuid": "^10.0.0",
     "winston": "^3.13.0",
     "zod": "^3.23.8",
     "zod-validation-error": "^3.4.0"
